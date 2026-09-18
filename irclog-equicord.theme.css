@@ -2,7 +2,7 @@
  * @name irclog (Equicord)
  * @description irclog for Equicord. Needs the CustomTimestamps plugin with both formats set to: YYYY-MM-DD [[]HH:mm:ss[]]
  * @author vali
- * @version 0.2.0
+ * @version 0.2.1
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-equicord.theme.css
  */
@@ -53,4 +53,28 @@ li[id^="chat-messages-"] > [role="article"][class*="cozy"] h3 > span:has(time[id
   --irclog-date-w: 5.616em;     /* gg sans, tabular digits */
   --irclog-time-w: 4.814em;     /* gg sans Bold, tabular digits */
   --irclog-date-gap: 0.25em;
+}
+
+/* cozy grouped lines: the hover time in the gutter gets the same string; show only its tail, the [time] */
+li[id^="chat-messages-"] > [role="article"][class*="cozy"] > div > span:has(time[id^="message-timestamp-"]) {
+  --irclog-hover-w: 54px;       /* fits "[23:48:18]" at 11px; the date is clipped off to the left */
+  width: var(--irclog-hover-w);
+  overflow: hidden;
+  white-space: nowrap;
+
+  /* RTL block: an over-long line overflows to the left, so the right end stays visible */
+  & > span {
+    display: block;
+    direction: rtl;
+    text-align: start;
+    white-space: nowrap;
+  }
+  & time {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  & time > i { display: none; }
 }
