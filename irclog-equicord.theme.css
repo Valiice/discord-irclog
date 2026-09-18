@@ -2,7 +2,7 @@
  * @name irclog (Equicord)
  * @description irclog for Equicord. Needs the CustomTimestamps plugin with both formats set to: YYYY-MM-DD [[]HH:mm:ss[]]
  * @author vali
- * @version 0.1.1
+ * @version 0.2.0
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-equicord.theme.css
  */
@@ -12,16 +12,16 @@
 :root {
   --irclog-time-open: "";       /* CustomTimestamps draws the brackets */
   --irclog-time-close: "";
-  --irclog-date-w: 5.812em;     /* width of "2026-07-08" in DejaVu Sans */
-  --irclog-time-w: 5.9em;       /* width of "[23:48:18]" in DejaVu Sans Bold */
+  --irclog-date-w: 5.812em;     /* width of "2026-07-08", DejaVu Sans */
+  --irclog-time-w: 5.889em;     /* width of "[23:48:18]", DejaVu Sans Bold */
   --irclog-date-gap: 0.32em;    /* one space */
 }
 
 /*
  * CustomTimestamps renders "YYYY-MM-DD [HH:mm:ss]" as a single text node.
- * Two columns one line tall: the date fills column 1, the time wraps into column 2,
- * ::first-line colours the date. Columns are sized to the time and right-aligned;
- * the negative left margin keeps the date at the margin.
+ * Two columns one line tall, each as wide as the date: the date fills column 1,
+ * the time wraps into column 2, ::first-line colours the date. The right margin
+ * absorbs the difference between the time width and the column width.
  */
 li[id^="chat-messages-"] > [role="article"] h3 > span:has(time[id^="message-timestamp-"]) {
   display: inline-block;
@@ -29,14 +29,15 @@ li[id^="chat-messages-"] > [role="article"] h3 > span:has(time[id^="message-time
   white-space: normal;
   line-height: inherit;
   overflow: visible;
+  font-variant-numeric: tabular-nums;
   column-count: 2;
   column-gap: var(--irclog-date-gap);
   column-fill: auto;
-  text-align: end;
-  width: calc(2 * var(--irclog-time-w) + var(--irclog-date-gap));
+  text-align: start;
+  width: calc(2 * var(--irclog-date-w) + var(--irclog-date-gap));
   height: 1lh;
-  margin-left: calc(var(--irclog-date-w) - var(--irclog-time-w));
-  margin-right: var(--irclog-date-gap);
+  margin-left: 0;
+  margin-right: calc(var(--irclog-date-gap) + var(--irclog-time-w) - var(--irclog-date-w));
 
   &::first-line {
     color: var(--irclog-date);
@@ -45,4 +46,11 @@ li[id^="chat-messages-"] > [role="article"] h3 > span:has(time[id^="message-time
 
   /* Discord's copy-only [ ] helpers */
   & time > i { display: none; }
+}
+
+/* Default (cozy) rows keep Discord's font, gg sans at 1rem */
+li[id^="chat-messages-"] > [role="article"][class*="cozy"] h3 > span:has(time[id^="message-timestamp-"]) {
+  --irclog-date-w: 5.616em;     /* gg sans, tabular digits */
+  --irclog-time-w: 4.814em;     /* gg sans Bold, tabular digits */
+  --irclog-date-gap: 0.25em;
 }
