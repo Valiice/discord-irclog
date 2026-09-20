@@ -2,7 +2,7 @@
  * @name irclog
  * @description IRC log look for Discord. Compact mode: "[HH:MM] <@nick>  message". Default mode: Discord's layout with the IRC header.
  * @author vali
- * @version 0.4.4
+ * @version 0.4.5
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog.theme.css
  */
@@ -66,6 +66,17 @@ li[id^="chat-messages-"] > [role="article"] {
   & [id^="message-username-"] > [role="button"]:first-child { color: var(--irclog-nick); }
   & [id^="message-username-"] > [role="button"]:first-child::before { content: "<@"; }
   & [id^="message-username-"] > [role="button"]:first-child::after  { content: ">"; }
+  /* keep the brackets in flow; name-effect styles turn these pseudo-elements into positioned glow layers */
+  & [id^="message-username-"] > [role="button"]:first-child::before,
+  & [id^="message-username-"] > [role="button"]:first-child::after {
+    position: static !important;
+    inset: auto !important;
+    filter: none !important;
+    opacity: 1 !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-indent: 0 !important;
+  }
 
   /* no display-name fonts or gradients */
   & [id^="message-username-"] > [role="button"]:first-child,
