@@ -2,7 +2,7 @@
  * @name irclog
  * @description IRC log look for Discord. Compact mode: "[HH:MM] <@nick>  message". Default mode: Discord's layout with the IRC header.
  * @author vali
- * @version 0.4.3
+ * @version 0.4.4
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog.theme.css
  */
@@ -44,6 +44,9 @@ li[id^="chat-messages-"] > [role="article"] {
 
   /* cozy: the time follows the nick, and Discord leaves no space there */
   &[class*="cozy"] h3 > span:has(time[id^="message-timestamp-"]) { margin-left: 0.32em; }
+
+  /* Discord's copy-only helpers ("[", "]", ": ") in the header */
+  & h3 i[aria-hidden="true"] { display: none !important; }
 
   /* IrcTimestamps plugin: grey date, plugin draws the brackets */
   & h3 time[id^="message-timestamp-"]:has(.vc-irc-date)::before,
