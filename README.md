@@ -40,6 +40,16 @@ avatars and grouping and only the header is styled.
 | Still looks like normal Discord | Step 2, you are in Default mode. |
 | Wrong font | DejaVu Sans loads from jsDelivr. Wait a moment or check Equicord's Themes tab for a blocked request. |
 
+## Black Hole version
+
+Same setup as above, but paste this URL in step 3 instead. It loads the Black Hole theme
+(Phoenix bundle) for the app and irclog for the chat. Only parts of Black Hole still apply
+on current Discord; that is the age of that theme, not this file.
+
+```
+https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-blackhole.theme.css
+```
+
 ## Vencord or a source build
 
 Use `irclog.theme.css` (same URL, without `-equicord`) and copy `plugins/ircTimestamps` into
