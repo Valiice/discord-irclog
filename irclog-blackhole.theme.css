@@ -1,0 +1,12 @@
+/**
+ * @name irclog + Black Hole
+ * @description Black Hole (Phoenix bundle) for the app, irclog for the chat. Same setup as irclog (Equicord): CustomTimestamps with both formats YYYY-MM-DD [[]HH:mm:ss[]]
+ * @author vali
+ * @version 0.1.0
+ * @source https://github.com/Valiice/discord-irclog
+ * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-blackhole.theme.css
+ */
+
+/* Black Hole first, irclog second so the chat lines win where the two overlap. */
+@import url("https://requidev.github.io/phoenix-bundle/phoenix-bundle/black-hole.css");
+@import url("https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-equicord.theme.css");
