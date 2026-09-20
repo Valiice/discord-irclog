@@ -44,6 +44,9 @@ li[id^="chat-messages-"] > [role="article"] h3 > span:has(time[id^="message-time
     font-weight: 400;
   }
 
+  /* inner elements must inherit, or a plugin's inline colour beats ::first-line */
+  & * { color: inherit !important; }
+
   /* Discord's copy-only [ ] helpers */
   & time > i { display: none; }
 }
