@@ -2,7 +2,7 @@
  * @name irclog
  * @description IRC log look for Discord. Compact mode: "[HH:MM] <@nick>  message". Default mode: Discord's layout with the IRC header.
  * @author vali
- * @version 0.4.2
+ * @version 0.4.3
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog.theme.css
  */
@@ -109,6 +109,9 @@ li[id^="chat-messages-"] > [role="article"] {
     }
     & > span[role="button"][class*="username"]::before { content: "<"; }
     & > span[role="button"][class*="username"]::after  { content: ">"; margin-right: 1ch; }
+
+    /* ShowMeYourName (Equicord) renders the name itself and may leave out the "@" */
+    & > span[role="button"][class*="username"]:has(.smyn-container):not(:has(.smyn-container > span:not(.smyn-name-group)))::before { content: "<@"; }
 
     /* tag badges off, ReplyTimestamp kept, quoted text dimmed */
     & > span:not([role="button"]):not(.vc-reply-timestamp) { display: none; }
