@@ -2,7 +2,7 @@
  * @name irclog
  * @description IRC log look for Discord. Compact mode: "[HH:MM] <@nick>  message". Default mode: Discord's layout with the IRC header.
  * @author vali
- * @version 0.4.5
+ * @version 0.4.6
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog.theme.css
  */
@@ -78,6 +78,23 @@ li[id^="chat-messages-"] > [role="article"] {
     text-indent: 0 !important;
   }
 
+  /* ShowMeYourName: its colour sits on the inner name element, so the brackets move there */
+  & [id^="message-username-"] > [role="button"]:first-child:has(.smyn-container)::before,
+  & [id^="message-username-"] > [role="button"]:first-child:has(.smyn-container)::after { content: none; }
+  & .smyn-container > span:not(.smyn-name-group) { display: none; }   /* its own "@" */
+  & .smyn-first-name::before { content: "<@"; }
+  & .smyn-first-name::after  { content: ">"; }
+  & .smyn-first-name::before,
+  & .smyn-first-name::after {
+    position: static !important;
+    inset: auto !important;
+    filter: none !important;
+    opacity: 1 !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-indent: 0 !important;
+  }
+
   /* no display-name fonts or gradients */
   & [id^="message-username-"] > [role="button"]:first-child,
   & [id^="message-username-"] > [role="button"]:first-child * {
@@ -123,9 +140,9 @@ li[id^="chat-messages-"] > [role="article"] {
     }
     & > span[role="button"][class*="username"]::before { content: "<"; }
     & > span[role="button"][class*="username"]::after  { content: ">"; margin-right: 1ch; }
-
-    /* ShowMeYourName (Equicord) renders the name itself and may leave out the "@" */
-    & > span[role="button"][class*="username"]:has(.smyn-container):not(:has(.smyn-container > span:not(.smyn-name-group)))::before { content: "<@"; }
+    & > span[role="button"][class*="username"]:has(.smyn-container)::before,
+    & > span[role="button"][class*="username"]:has(.smyn-container)::after { content: none; }
+    & .smyn-first-name::after { margin-right: 1ch; }
 
     /* tag badges off, ReplyTimestamp kept, quoted text dimmed */
     & > span:not([role="button"]):not(.vc-reply-timestamp) { display: none; }
