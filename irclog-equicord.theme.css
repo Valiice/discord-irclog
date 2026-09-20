@@ -2,7 +2,7 @@
  * @name irclog (Equicord)
  * @description irclog for Equicord. Needs the CustomTimestamps plugin with both formats set to: YYYY-MM-DD [[]HH:mm:ss[]]
  * @author vali
- * @version 0.2.1
+ * @version 0.2.2
  * @source https://github.com/Valiice/discord-irclog
  * @updateUrl https://raw.githubusercontent.com/Valiice/discord-irclog/main/irclog-equicord.theme.css
  */
@@ -13,7 +13,7 @@
   --irclog-time-open: "";       /* CustomTimestamps draws the brackets */
   --irclog-time-close: "";
   --irclog-date-w: 5.812em;     /* width of "2026-07-08", DejaVu Sans */
-  --irclog-time-w: 5.889em;     /* width of "[23:48:18]", DejaVu Sans Bold */
+  --irclog-time-w: 5.93em;      /* width of "[23:48:18]", DejaVu Sans Bold, as rendered */
   --irclog-date-gap: 0.32em;    /* one space */
 }
 
@@ -27,6 +27,9 @@ li[id^="chat-messages-"] > [role="article"] h3 > span:has(time[id^="message-time
   display: inline-block;
   vertical-align: baseline;
   white-space: normal;
+  word-break: normal;           /* Discord's "asian" timestamp class allows breaks inside words */
+  overflow-wrap: normal;
+  line-break: auto;
   line-height: inherit;
   overflow: visible;
   font-variant-numeric: tabular-nums;
