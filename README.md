@@ -35,7 +35,8 @@ avatars and grouping and only the header is styled.
 | Only a grey time like `00:27`, then a big gap before the nick | CustomTimestamps is off. Do step 4, then step 5. |
 | `[2026-07-08 23:48:18]` in one white bracket | Format string wrong or Discord not fully restarted. Steps 4 and 5. |
 | `[[2026-07-08 ...]]` double brackets | You added `irclog.theme.css`. Use `irclog-equicord.theme.css` only. |
-| Names look wrong, no `@` in reply quotes | Turn off the ShowMeYourName plugin. |
+| Some names are white instead of coloured | You use ShowMeYourName. Turn on IrcColors as well; it decides the name colour then, and without it names with no role colour fall back to white. |
+| `<@@name>` with a double `@` | ShowMeYourName's Included Names contains an `@`. Use `{user}` (or `{friend, nick, user}`); the theme draws the `@`. |
 | Still looks like normal Discord | Step 2, you are in Default mode. |
 | Wrong font | DejaVu Sans loads from jsDelivr. Wait a moment or check Equicord's Themes tab for a blocked request. |
 
